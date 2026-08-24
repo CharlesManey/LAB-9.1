@@ -17,17 +17,19 @@ export interface ProductDisplayProps {
   children?: React.ReactNode;
 }
 
-function ProductDisplay({product, onAddToCart, children}:ProductDisplayProps) {
+function ProductDisplay({product, showDescription, showStockStatus, onAddToCart, children}:ProductDisplayProps) {
   return (
     <div className="flex justify-center pb-5">
       <div className="flex flex-col border rounded-xl items-center p-5">
         <img className="w-100" src={product.imageUrl} alt={product.name}/>
         <h1>{product.name}</h1>
         <h2>{product.price}</h2>
-        <p>{product.description}</p>
-        <p>{product.inStock}</p>
+        <p>{showDescription ? product.description : null}</p>
+        {showStockStatus && (
+          <p>{product.inStock ? 'In Stock' : 'Out of Stock'}</p>
+          )}
         {onAddToCart && (
-          <button className="border p-1 rounded-xl w-50 bg-[skyblue] font-semibold" onClick={onAddToCart}>
+          <button className="border p-1 rounded-xl w-50 bg-[skyblue] font-semibold" onClick={() => onAddToCart(product.id)}>
           Add to Cart
         </button>
         )}

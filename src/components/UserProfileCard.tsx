@@ -1,4 +1,4 @@
-
+import React from "react";
 
 export interface User {
   id: string;
@@ -16,7 +16,7 @@ export interface UserProfileCardProps {
   children?: React.ReactNode;
 }
 
-function UserProfileCard({user, onEdit, children}:UserProfileCardProps) {
+function UserProfileCard({user, showEmail, showRole, onEdit, children}:UserProfileCardProps) {
 
   return (
     <div className="flex justify-center pb-5">
@@ -25,12 +25,12 @@ function UserProfileCard({user, onEdit, children}:UserProfileCardProps) {
           <img src={user.avatarUrl} alt={`${user.name} Avatar`} style={{width : "75px"}} />
           <div>
             <h1>{user.name}</h1>
-            <p>{user.email}</p>
-            <p>{user.role}</p>
+            <p>{showEmail ? user.email : null}</p>
+            <p>{showRole ? user.role : null}</p>
           </div>
         </div>
         {onEdit && (
-          <button className="border rounded-xl p-1 w-50 bg-[skyblue] font-semibold" onClick={onEdit}>
+          <button className="border rounded-xl p-1 w-50 bg-[skyblue] font-semibold" onClick={() => onEdit(user.name)}>
             Edit Profile
           </button>
         )}
